@@ -1,0 +1,4 @@
+[core]
+    remote = remote_bucket
+['remote "remote_bucket"']
+    url = D:\practicals\TempLab

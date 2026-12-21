@@ -4,13 +4,14 @@ from sklearn.model_selection import train_test_split
 from sklearn.naive_bayes import GaussianNB
 from sklearn.metrics import accuracy_score, ConfusionMatrixDisplay
 import matplotlib.pyplot as plt
+import joblib
 
-df = pd.read_csv("iris.csv")
+df = pd.read_csv("./data/IRIS.csv")
 
 lbe = LabelEncoder()
-df['NameEncoded'] = lbe.fit_transform(df['Name'])
+df['NameEncoded'] = lbe.fit_transform(df['species'])
 
-X = df[['SepalLength', 'SepalWidth', 'PetalLength', 'PetalWidth']]
+X = df[["sepal_length","sepal_width","petal_length","petal_width"]]
 y = df['NameEncoded']
 
 X_train, X_test, y_train, y_test = train_test_split(
@@ -37,3 +38,5 @@ disp.ax_.set_title("Confusion Matrix")
 disp.ax_.set_xlabel("Predicted Label")
 disp.ax_.set_ylabel("True Label")
 plt.show()
+
+joblib.dump(gnb, './models/iris.joblib')
